@@ -86,6 +86,23 @@
   .final{text-align:center;padding:44px 0 10px}
   .final h2{font-size:27px}
   footer{padding:28px 0 44px;text-align:center;color:var(--muted);font-size:13.5px;border-top:1px solid var(--line);margin-top:44px}
+  /* ANIMASI */
+  @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+  .hero-img{animation:floaty 6s ease-in-out infinite}
+  .blob{position:absolute;border-radius:50%;filter:blur(50px);opacity:.45;pointer-events:none}
+  .blob1{width:340px;height:340px;background:#f5b301;top:-120px;right:-60px;animation:drift 14s ease-in-out infinite}
+  .blob2{width:260px;height:260px;background:#2f6fd0;bottom:-120px;left:-40px;animation:drift 18s ease-in-out infinite reverse}
+  @keyframes drift{0%,100%{transform:translate(0,0)}50%{transform:translate(-36px,26px)}}
+  .dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#3ddc74;margin-right:7px;animation:pulse 1.6s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(61,220,116,.55)}70%{box-shadow:0 0 0 9px rgba(61,220,116,0)}100%{box-shadow:0 0 0 0 rgba(61,220,116,0)}}
+  .band{overflow:hidden;white-space:nowrap}
+  .band .track{display:inline-block;animation:marq 24s linear infinite}
+  @keyframes marq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+  .rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+  .rv.in{opacity:1;transform:none}
+  #rotword{display:inline-block;transition:opacity .35s ease,transform .35s ease}
+  #rotword.out{opacity:0;transform:translateY(8px)}
+  @media (prefers-reduced-motion: reduce){*{animation:none !important;transition:none !important}.rv{opacity:1;transform:none}}
   @media (max-width:560px){h1{font-size:31px}.hero{padding:46px 0 40px}h2{font-size:24px}}
 </style>
 </head>
@@ -105,29 +122,31 @@
 </nav>
 
 <div class="hero">
+  <div class="blob blob1"></div>
+  <div class="blob blob2"></div>
   <div class="wrap">
     <div class="hero-grid">
       <div>
-        <span class="badge">Freelancer — Lubuklinggau, Indonesia</span>
-        <h1>Konten yang membuat bisnis Anda <em>ditemukan</em> dan <em>dipercaya</em>.</h1>
+        <span class="badge"><span class="dot"></span>Menerima order baru — Lubuklinggau, Indonesia</span>
+        <h1>Konten yang membuat bisnis Anda <em>ditemukan</em> dan <em id="rotword">dipercaya</em>.</h1>
         <p>Artikel SEO yang naik peringkat, konten media sosial yang konsisten, riset pasar yang bisa dipakai mengambil keputusan, dan landing page yang menjual — dikerjakan manual dengan riset, bukan asal jadi.</p>
         <div class="cta">
           <a class="btn btn-gold" href="https://fastwork.id/user/yourganourr">Order via Fastwork</a>
           <a class="btn btn-ghost" href="#portofolio">Lihat Contoh Kerja</a>
         </div>
       </div>
-      <img class="hero-img" src="hero.jpg" alt="Ilustrasi artikel SEO, konten media sosial, dan riset pasar">
+      <img class="hero-img" src="hero.jpg?v=4" alt="Ilustrasi artikel SEO, konten media sosial, dan riset pasar">
     </div>
     <div class="stats">
-      <div class="stat"><b>Mulai Rp150rb</b><span>Harga transparan, tanpa biaya siluman</span></div>
-      <div class="stat"><b>4 Layanan</b><span>Artikel, konten, riset, website</span></div>
-      <div class="stat"><b>100% Manual</b><span>Riset dulu, tanpa plagiarisme</span></div>
-      <div class="stat"><b>Tepat Waktu</b><span>Jadwal jelas sejak awal order</span></div>
+      <div class="stat"><b>Rp<span class="count" data-to="150">0</span>rb</b><span>Harga mulai, transparan tanpa biaya siluman</span></div>
+      <div class="stat"><b><span class="count" data-to="4">0</span> Layanan</b><span>Artikel, konten, riset, website</span></div>
+      <div class="stat"><b><span class="count" data-to="100">0</span>% Manual</b><span>Riset dulu, tanpa plagiarisme</span></div>
+      <div class="stat"><b><span class="count" data-to="2">0</span>x Revisi</b><span>Termasuk di setiap paket layanan</span></div>
     </div>
   </div>
 </div>
 
-<div class="band"><span>ARTIKEL SEO</span>•<span>CAPTION &amp; KALENDER KONTEN</span>•<span>RISET PASAR</span>•<span>LANDING PAGE</span></div>
+<div class="band"><span class="track"><span>ARTIKEL SEO</span>•<span>CAPTION &amp; KALENDER KONTEN</span>•<span>RISET PASAR</span>•<span>LANDING PAGE</span>•<span>ARTIKEL SEO</span>•<span>CAPTION &amp; KALENDER KONTEN</span>•<span>RISET PASAR</span>•<span>LANDING PAGE</span>•</span></div>
 
 <div class="wrap">
 
@@ -173,19 +192,19 @@
     <p class="sub">Contoh-contoh berikut adalah karya contoh (sample) untuk menunjukkan gaya dan kualitas pengerjaan.</p>
     <div class="folio">
       <div class="work">
-        <img src="img-seo.jpg" alt="Contoh artikel SEO">
+        <img src="img-seo.jpg?v=4" alt="Contoh artikel SEO">
         <div class="wbody"><span class="tag">Artikel SEO</span>
           <h3>Artikel SEO &amp; Blog</h3>
           <p>Contoh artikel bisnis dan pemasaran digital untuk pemula &amp; UMKM — riset keyword, struktur jelas, bahasa ringan.</p></div>
       </div>
       <div class="work">
-        <img src="img-caption.jpg" alt="Contoh caption dan kalender konten">
+        <img src="img-caption.jpg?v=4" alt="Contoh caption dan kalender konten">
         <div class="wbody"><span class="tag">Konten Sosmed</span>
           <h3>Caption &amp; Kalender Konten</h3>
           <p>Contoh paket caption dan kalender konten satu minggu untuk kedai kopi — hook, CTA, dan hashtag per posting.</p></div>
       </div>
       <div class="work">
-        <img src="img-riset.jpg" alt="Contoh riset pasar">
+        <img src="img-riset.jpg?v=4" alt="Contoh riset pasar">
         <div class="wbody"><span class="tag">Riset Pasar</span>
           <h3>Riset Pasar &amp; Laporan</h3>
           <p>Contoh ringkasan riset kualitatif tren kopi susu gula aren — temuan, kompetitor, dan rekomendasi langkah.</p></div>
@@ -249,5 +268,16 @@
   <footer>© 2026 Septian Aldera — Halaman portofolio. Contoh karya pada halaman ini adalah karya contoh (sample).</footer>
 
 </div>
+<script>
+var words=['dipercaya','dipilih','direkomendasikan','diingat pelanggan'];
+var wi=0,rw=document.getElementById('rotword');
+setInterval(function(){rw.classList.add('out');setTimeout(function(){wi=(wi+1)%words.length;rw.textContent=words[wi];rw.classList.remove('out')},360)},2600);
+var els=document.querySelectorAll('.card,.work,.step,.why>div,details,.about,.stat');
+els.forEach(function(e,i){e.classList.add('rv');e.style.transitionDelay=(i%4)*0.08+'s'});
+var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.12});
+els.forEach(function(e){io.observe(e)});
+var cio=new IntersectionObserver(function(es){es.forEach(function(x){if(!x.isIntersecting)return;var el=x.target;cio.unobserve(el);var to=+el.dataset.to,t0=performance.now();var step=function(t){var p=Math.min((t-t0)/1200,1);el.textContent=Math.round(to*p);if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)})},{threshold:.4});
+document.querySelectorAll('.count').forEach(function(e){cio.observe(e)});
+</script>
 </body>
 </html>
