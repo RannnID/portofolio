@@ -14,30 +14,34 @@
   /* NAV */
   nav{position:sticky;top:0;z-index:50;background:rgba(14,30,56,.96);backdrop-filter:blur(6px)}
   .nav-in{max-width:1020px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:14px}
-  .brand{color:#fff;font-weight:800;font-size:17px;letter-spacing:.01em}
+  .brand{color:#fff;font-weight:800;font-size:17px}
   .brand span{color:var(--gold)}
   .nav-links{display:flex;gap:18px;align-items:center}
   .nav-links a{color:#cfd9ea;text-decoration:none;font-size:14px;font-weight:600}
   .nav-links a:hover{color:#fff}
   .nav-cta{background:var(--gold);color:#231a00 !important;padding:8px 16px;border-radius:8px}
-  .nav-cta:hover{background:#ffc61a}
   @media (max-width:640px){.nav-links a:not(.nav-cta){display:none}}
   /* HERO */
-  .hero{background:radial-gradient(900px 480px at 85% -10%,rgba(245,179,1,.28),transparent 60%),linear-gradient(135deg,var(--navy) 0%,var(--navy2) 60%,#1d4076 100%);color:#fff;padding:74px 0 58px;position:relative;overflow:hidden}
-  .hero::after{content:"";position:absolute;right:-70px;bottom:-90px;width:300px;height:300px;border:34px solid rgba(245,179,1,.16);border-radius:50%}
+  .hero{background:radial-gradient(900px 480px at 85% -10%,rgba(245,179,1,.28),transparent 60%),linear-gradient(135deg,var(--navy) 0%,var(--navy2) 60%,#1d4076 100%);color:#fff;padding:64px 0 54px;position:relative;overflow:hidden}
+  .hero-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:36px;align-items:center}
+  @media (max-width:860px){.hero-grid{grid-template-columns:1fr}}
+  .hero-img{width:100%;border-radius:18px;border:1px solid rgba(255,255,255,.28);box-shadow:0 22px 48px rgba(0,0,0,.38);display:block}
   .badge{display:inline-block;background:rgba(245,179,1,.15);color:#ffd34d;border:1px solid rgba(245,179,1,.55);border-radius:999px;padding:5px 15px;font-size:13px;font-weight:700}
-  h1{font-size:44px;line-height:1.14;margin:20px 0 14px;max-width:720px}
+  h1{font-size:42px;line-height:1.14;margin:18px 0 14px}
   h1 em{font-style:normal;color:var(--gold)}
-  .hero p{font-size:18px;color:#d5deee;max-width:640px}
-  .cta{margin-top:28px;display:flex;gap:12px;flex-wrap:wrap;position:relative;z-index:2}
-  .btn{display:inline-block;padding:13px 24px;border-radius:10px;text-decoration:none;font-weight:800;font-size:15px;transition:transform .15s ease,box-shadow .15s ease}
+  .hero p{font-size:17.5px;color:#d5deee}
+  .cta{margin-top:26px;display:flex;gap:12px;flex-wrap:wrap}
+  .btn{display:inline-block;padding:13px 24px;border-radius:10px;text-decoration:none;font-weight:800;font-size:15px;transition:transform .15s ease}
   .btn:hover{transform:translateY(-2px)}
   .btn-gold{background:var(--gold);color:#231a00;box-shadow:0 8px 22px rgba(245,179,1,.35)}
   .btn-ghost{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.55)}
-  .stats{margin-top:44px;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;position:relative;z-index:2}
+  .stats{margin-top:40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
   .stat{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:14px 16px}
-  .stat b{display:block;font-size:20px;color:#fff}
+  .stat b{display:block;font-size:20px}
   .stat span{font-size:13px;color:#b9c6dc}
+  /* GOLD BAND */
+  .band{background:var(--gold);color:#231a00;font-weight:800;text-align:center;padding:13px 16px;font-size:15px;letter-spacing:.03em}
+  .band span{margin:0 10px;white-space:nowrap}
   /* SECTIONS */
   section{padding:56px 0 8px}
   .kicker{color:var(--gold-d);font-weight:800;font-size:13px;letter-spacing:.12em;text-transform:uppercase}
@@ -46,6 +50,7 @@
   .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
   .card{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:14px;padding:22px;box-shadow:0 4px 16px rgba(14,30,56,.05);transition:transform .15s ease,box-shadow .15s ease}
   .card:hover{transform:translateY(-4px);box-shadow:0 12px 26px rgba(14,30,56,.10)}
+  .ic{width:44px;height:44px;border-radius:12px;background:#fff3cf;display:flex;align-items:center;justify-content:center;margin-bottom:12px}
   .card h3{font-size:17px;margin-bottom:6px}
   .card p,.card li{color:var(--muted);font-size:14.5px}
   .card ul{margin:10px 0 0 18px}
@@ -54,7 +59,8 @@
   /* PORTFOLIO */
   .folio{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
   .work{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 4px 16px rgba(14,30,56,.05)}
-  .work img{width:100%;height:180px;object-fit:cover;display:block}
+  .work img{width:100%;height:180px;object-fit:cover;display:block;transition:transform .3s ease}
+  .work:hover img{transform:scale(1.04)}
   .work .wbody{padding:16px 18px}
   .work h3{font-size:16px;margin-bottom:4px}
   .work p{color:var(--muted);font-size:14px}
@@ -80,7 +86,7 @@
   .final{text-align:center;padding:44px 0 10px}
   .final h2{font-size:27px}
   footer{padding:28px 0 44px;text-align:center;color:var(--muted);font-size:13.5px;border-top:1px solid var(--line);margin-top:44px}
-  @media (max-width:560px){h1{font-size:32px}.hero{padding:52px 0 42px}h2{font-size:24px}}
+  @media (max-width:560px){h1{font-size:31px}.hero{padding:46px 0 40px}h2{font-size:24px}}
 </style>
 </head>
 <body>
@@ -100,12 +106,17 @@
 
 <div class="hero">
   <div class="wrap">
-    <span class="badge">Freelancer — Lubuklinggau, Indonesia</span>
-    <h1>Konten yang membuat bisnis Anda <em>ditemukan</em> dan <em>dipercaya</em>.</h1>
-    <p>Artikel SEO yang naik peringkat, konten media sosial yang konsisten, riset pasar yang bisa dipakai mengambil keputusan, dan landing page yang menjual — dikerjakan manual dengan riset, bukan asal jadi.</p>
-    <div class="cta">
-      <a class="btn btn-gold" href="https://fastwork.id/user/yourganourr">Order via Fastwork</a>
-      <a class="btn btn-ghost" href="#portofolio">Lihat Contoh Kerja</a>
+    <div class="hero-grid">
+      <div>
+        <span class="badge">Freelancer — Lubuklinggau, Indonesia</span>
+        <h1>Konten yang membuat bisnis Anda <em>ditemukan</em> dan <em>dipercaya</em>.</h1>
+        <p>Artikel SEO yang naik peringkat, konten media sosial yang konsisten, riset pasar yang bisa dipakai mengambil keputusan, dan landing page yang menjual — dikerjakan manual dengan riset, bukan asal jadi.</p>
+        <div class="cta">
+          <a class="btn btn-gold" href="https://fastwork.id/user/yourganourr">Order via Fastwork</a>
+          <a class="btn btn-ghost" href="#portofolio">Lihat Contoh Kerja</a>
+        </div>
+      </div>
+      <img class="hero-img" src="hero.jpg" alt="Ilustrasi artikel SEO, konten media sosial, dan riset pasar">
     </div>
     <div class="stats">
       <div class="stat"><b>Mulai Rp150rb</b><span>Harga transparan, tanpa biaya siluman</span></div>
@@ -116,6 +127,8 @@
   </div>
 </div>
 
+<div class="band"><span>ARTIKEL SEO</span>•<span>CAPTION &amp; KALENDER KONTEN</span>•<span>RISET PASAR</span>•<span>LANDING PAGE</span></div>
+
 <div class="wrap">
 
   <section id="layanan">
@@ -124,24 +137,28 @@
     <p class="sub">Semua pembayaran lewat platform resmi (Fastwork / Sribu) — dana diteruskan ke saya hanya setelah hasil Anda setujui.</p>
     <div class="grid">
       <div class="card">
+        <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#b97e00" stroke-width="2" stroke-linecap="round"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6"/><path d="M9 13h7M9 17h7"/></svg></div>
         <h3>Artikel SEO &amp; Blog</h3>
         <p>Artikel siap terbit yang enak dibaca manusia dan ramah mesin pencari.</p>
         <ul><li>Riset keyword &amp; kompetitor</li><li>Struktur heading yang benar</li><li>Meta title &amp; description</li></ul>
         <div class="price">Rp150.000 <small>/ artikel · 3 hari</small></div>
       </div>
       <div class="card">
+        <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#b97e00" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M7 14h4M7 17h7"/></svg></div>
         <h3>Caption &amp; Kalender Konten</h3>
         <p>Konten media sosial yang konsisten tanpa Anda pusing mikir ide tiap hari.</p>
         <ul><li>Ide + hook + CTA + hashtag</li><li>Kalender posting terjadwal</li><li>Untuk IG, TikTok, Facebook</li></ul>
         <div class="price">Rp250.000 <small>/ paket · 5 hari</small></div>
       </div>
       <div class="card">
+        <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#b97e00" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></div>
         <h3>Riset Pasar &amp; Laporan</h3>
         <p>Data online dan analisis kompetitor, disusun jadi laporan yang rapi.</p>
         <ul><li>Peta kompetitor &amp; harga</li><li>Temuan + rekomendasi aksi</li><li>Format laporan siap presentasi</li></ul>
         <div class="price">Rp300.000 <small>/ laporan · 7 hari</small></div>
       </div>
       <div class="card">
+        <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#b97e00" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg></div>
         <h3>Landing Page &amp; Website</h3>
         <p>Halaman web cepat dan rapi untuk profil usaha atau promosi produk.</p>
         <ul><li>Desain responsif (HP &amp; komputer)</li><li>Copywriting halaman dibantu</li><li>Live di hosting gratis, tanpa biaya bulanan</li></ul>
@@ -225,7 +242,7 @@
   <div class="final">
     <h2>Siap mulai?</h2>
     <p class="sub" style="margin:8px auto 20px">Ceritakan kebutuhan Anda — konsultasi gratis, tanpa komitmen.</p>
-    <a class="btn btn-gold" href="https://fastwork.id/user/yourganourr" style="box-shadow:0 8px 22px rgba(245,179,1,.35)">Chat di Fastwork</a>
+    <a class="btn btn-gold" href="https://fastwork.id/user/yourganourr">Chat di Fastwork</a>
     <a class="btn" href="https://www.sribu.com/en/freelancer/list-service" style="border:2px solid var(--navy);color:var(--navy);margin-left:8px">Lihat di Sribu</a>
   </div>
 
